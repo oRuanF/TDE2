@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathGame.MainPage">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="30,0" Spacing="20">
+
+            <Label Text="Desafio Matemático"
+                   FontSize="32"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   TextColor="{StaticResource MinhaCor}"/>
+
+
+            <Image Source="mathlogo.png"
+                   Aspect="Center"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+
+            <!-- Progresso -->
+
+            <Label x:Name="lbQuestao"
+                   Text="Questão 1 de 10"
+                   FontSize="20"
+                   HorizontalOptions="Center"/>
+
+            <ProgressBar x:Name="prQuestao"
+                         Progress="0"
+                         HorizontalOptions="Fill"/>
+
+
+            <Label Text="Resolva a equação abaixo:"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+
+            <!-- Equação -->
+
+            <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="Center">
+
+                <Label x:Name="lb1"
+                       Style="{StaticResource MinhaLabel}"
+                       Text="5"/>
+
+                <Label x:Name="lb2"
+                       Style="{StaticResource MinhaLabel}"
+                       Text="+"/>
+
+                <Label x:Name="lb3"
+                       Style="{StaticResource MinhaLabel}"
+                       Text="5"/>
+
+            </HorizontalStackLayout>
+
+
+            <!-- Resposta -->
+
+            <Entry x:Name="txR"
+                   Placeholder="Digite a resposta aqui..."
+                   Keyboard="Numeric"/>
+
+
+            <Button x:Name="btOK"
+                    Text="Validar resposta"
+                    Clicked="btOK_Clicked"/>
+
+
+            <!-- Timer -->
+
+            <Label x:Name="lbTempo"
+                   Text="Tempo: 30s"
+                   FontSize="24"
+                   HorizontalOptions="Center"/>
+
+            <ProgressBar x:Name="prTempo"
+                         Progress="1"
+                         HorizontalOptions="Fill"/>
+
+
+            <!-- Resultado -->
+
+            <Image x:Name="imR"
+                   Source="question.png"
+                   Aspect="Center"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+
+            <!-- Pontuação -->
+
+            <Label x:Name="lbPontuacao"
+                   Text="Pontuação: 0"
+                   FontSize="26"
+                   HorizontalOptions="Center"/>
+
+
+            <!-- Acertos e erros -->
+
+            <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="Center">
+
+                <Label x:Name="lbAcertou"
+                       FontSize="25"
+                       Text="Acertos: 0"/>
+
+                <Label x:Name="lbErrou"
+                       FontSize="25"
+                       Text="Erros: 0"/>
+
+            </HorizontalStackLayout>
+
+
+            <!-- Dificuldade -->
+
+            <Label Text="Escolha a dificuldade:"
+                   FontSize="18"
+                   HorizontalOptions="Center"/>
+
+
+            <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="Center">
+
+                <Button Text="Fácil"
+                        Clicked="btFacil_Clicked"/>
+
+                <Button Text="Médio"
+                        Clicked="btMedio_Clicked"/>
+
+                <Button Text="Difícil"
+                        Clicked="btDificil_Clicked"/>
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
